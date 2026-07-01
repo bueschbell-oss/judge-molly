@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "name": "Judge Molly - structural alerts",
+    "version": "seed-1",
+    "updated": "2026-07-01",
+    "note": "Curated starter set. Review and extend before production use. severity: high | medium | low. One SMARTS per entry. Add new comments simply by adding more entries."
+  },
+  "alerts": [
+    {
+      "id": "nitro_aromatic",
+      "name": "Aromatic nitro",
+      "smarts": "c[$([NX3](=O)=O),$([NX3+]([O-])=O)]",
+      "severity": "high",
+      "category": "Toxicophore",
+      "comment": "Aromatic nitro group. Classic mutagenicity/genotoxicity alert (nitroreduction to reactive species)."
+    },
+    {
+      "id": "nitro_aliphatic",
+      "name": "Aliphatic nitro",
+      "smarts": "[CX4][$([NX3](=O)=O),$([NX3+]([O-])=O)]",
+      "severity": "medium",
+      "category": "Toxicophore",
+      "comment": "Aliphatic nitro group. Less critical than aromatic, but still flagged."
+    },
+    {
+      "id": "nitrosamine",
+      "name": "N-Nitrosamine",
+      "smarts": "[NX3][NX2]=[OX1]",
+      "severity": "high",
+      "category": "Toxicophore",
+      "comment": "N-nitroso motif. Strong carcinogenicity alert (heavily scrutinized by regulators)."
+    },
+    {
+      "id": "azo",
+      "name": "Azo compound",
+      "smarts": "[#6][NX2]=[NX2][#6]",
+      "severity": "medium",
+      "category": "Toxicophore",
+      "comment": "Azo bridge. Can be reductively cleaved to (potentially mutagenic) aromatic amines."
+    },
+    {
+      "id": "aromatic_amine",
+      "name": "Aromatic amine (aniline-type)",
+      "smarts": "[NX3;H2,H1;!$(NC=O);!$(N=*)]c",
+      "severity": "medium",
+      "category": "Toxicophore",
+      "comment": "Primary/secondary aniline. Possible metabolic activation to nitrenium; mutagenicity potential."
+    },
+    {
+      "id": "michael_acceptor",
+      "name": "Michael acceptor",
+      "smarts": "[CX3]=[CX3][CX3]=[OX1]",
+      "severity": "medium",
+      "category": "Reactive",
+      "comment": "alpha,beta-unsaturated carbonyl. Covalent reactivity toward nucleophiles; common assay interference."
+    },
+    {
+      "id": "aldehyde",
+      "name": "Aldehyde",
+      "smarts": "[CX3H1](=O)[#6]",
+      "severity": "medium",
+      "category": "Reactive",
+      "comment": "Reactive aldehyde (Schiff-base formation with amines)."
+    },
+    {
+      "id": "epoxide",
+      "name": "Epoxide",
+      "smarts": "[OX2r3]1[#6r3][#6r3]1",
+      "severity": "high",
+      "category": "Reactive",
+      "comment": "Epoxide. Alkylating/highly reactive; genotoxicity alert."
+    },
+    {
+      "id": "aziridine",
+      "name": "Aziridine",
+      "smarts": "[NX3r3]1[#6r3][#6r3]1",
+      "severity": "high",
+      "category": "Reactive",
+      "comment": "Aziridine. Alkylating/highly reactive."
+    },
+    {
+      "id": "acyl_halide",
+      "name": "Acyl halide",
+      "smarts": "[CX3](=[OX1])[F,Cl,Br,I]",
+      "severity": "high",
+      "category": "Reactive",
+      "comment": "Acyl halide. Highly reactive, hydrolytically unstable; unsuitable as a drug."
+    },
+    {
+      "id": "sulfonyl_halide",
+      "name": "Sulfonyl halide",
+      "smarts": "[SX4](=[OX1])(=[OX1])[F,Cl,Br,I]",
+      "severity": "high",
+      "category": "Reactive",
+      "comment": "Sulfonyl halide. Highly reactive."
+    },
+    {
+      "id": "iso_cyanate",
+      "name": "Iso(thio)cyanate",
+      "smarts": "[NX2]=[CX2]=[OX1,SX1]",
+      "severity": "high",
+      "category": "Reactive",
+      "comment": "Isocyanate/isothiocyanate. Highly reactive toward nucleophiles."
+    },
+    {
+      "id": "alkyl_halide",
+      "name": "Alkyl halide",
+      "smarts": "[CX4][Cl,Br,I]",
+      "severity": "medium",
+      "category": "Reactive",
+      "comment": "Potentially alkylating alkyl halide. Context-dependent (can also be benign)."
+    },
+    {
+      "id": "hydrazine",
+      "name": "Hydrazine motif",
+      "smarts": "[NX3;!$(NC=O)][NX3;!$(NC=O)]",
+      "severity": "medium",
+      "category": "Toxicophore",
+      "comment": "N-N single bond (hydrazine). Reactive and toxicologically flagged."
+    },
+    {
+      "id": "peroxide",
+      "name": "Peroxide",
+      "smarts": "[OX2][OX2]",
+      "severity": "high",
+      "category": "Reactive",
+      "comment": "O-O bond. Unstable/oxidatively reactive."
+    },
+    {
+      "id": "quinone",
+      "name": "Quinone",
+      "smarts": "[#8]=[#6]1[#6]=[#6][#6](=[#8])[#6]=[#6]1",
+      "severity": "medium",
+      "category": "PAINS",
+      "comment": "para-Quinone. Redox-active; frequent PAINS hit (nonspecific assay activity)."
+    },
+    {
+      "id": "thiourea",
+      "name": "Thiourea",
+      "smarts": "[NX3][CX3](=[SX1])[NX3]",
+      "severity": "medium",
+      "category": "PAINS",
+      "comment": "Thiourea. Metal chelation and assay interference possible."
+    },
+    {
+      "id": "thiol",
+      "name": "Free thiol",
+      "smarts": "[SX2H]",
+      "severity": "low",
+      "category": "Reactive",
+      "comment": "Free SH group. Prone to oxidation/reactivity; assay interference."
+    },
+    {
+      "id": "disulfide",
+      "name": "Disulfide",
+      "smarts": "[SX2][SX2]",
+      "severity": "low",
+      "category": "Reactive",
+      "comment": "Redox-active disulfide."
+    },
+    {
+      "id": "beta_lactam",
+      "name": "beta-Lactam",
+      "smarts": "[NX3r4]1[CX3r4](=[OX1])[CX4r4][CX4r4]1",
+      "severity": "low",
+      "category": "Reactive",
+      "comment": "Reactive four-membered ring. Context-dependent, sometimes desirable (e.g. antibiotics)."
+    }
+  ]
+}
