@@ -85,7 +85,6 @@
   .structure { text-align: center; padding: 8px; min-height: 200px; }
   .structure svg { max-width: 100%; height: auto; }
   .hint { font-family: var(--mono); font-size: 11.5px; color: var(--muted); text-align: center; padding-bottom: 8px; }
-  .charges-hint { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 9px; }
 
   .verdict-eyebrow { font-family: var(--serif); font-variant: small-caps; letter-spacing: 0.08em;
     color: var(--brass); font-size: 15px; margin-bottom: 8px; }
@@ -177,7 +176,6 @@
       <div class="verdict-eyebrow" id="verdictEyebrow" style="display:none;">The verdict</div>
       <div class="verdict" id="verdict"></div>
       <div class="desc" id="desc" style="display:none;"></div>
-      <div class="charges-hint" id="chargesHint" style="display:none;">Click a charge to highlight it on the structure above.</div>
       <div class="alerts" id="alerts"></div>
     </div>
   </div>
@@ -291,7 +289,6 @@ function clearResults() {
   results = []; activeIdx = -1;
   $("verdict").innerHTML = "";
   $("verdictEyebrow").style.display = "none";
-  $("chargesHint").style.display = "none";
   $("alerts").innerHTML = "";
   $("desc").style.display = "none";
   $("structPanel").style.display = "none";
@@ -357,11 +354,9 @@ function renderVerdict() {
 function renderAlerts() {
   const box = $("alerts");
   if (!results.length) {
-    $("chargesHint").style.display = "none";
     box.innerHTML = '<div class="clean-note">No charges under the current rule set. This is not a full med-chem review \u2014 only the patterns defined in alerts.json are checked.</div>';
     return;
   }
-  $("chargesHint").style.display = "block";
   box.innerHTML = results.map(function (r, i) {
     const cnt = r.count > 1 ? ' \u00b7 ' + r.count + '\u00d7 found' : '';
     return '' +
